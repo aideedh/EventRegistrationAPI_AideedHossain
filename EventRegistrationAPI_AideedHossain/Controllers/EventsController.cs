@@ -16,6 +16,7 @@ namespace EventRegistrationAPI_AideedHossain.Controllers
             _eventService = eventService;
         }
 
+
         [HttpGet] // GET: api/Events
         public async Task<ActionResult<IEnumerable<EventDto>>> GetAllEvents()
         {

@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using EventRegistrationAPI_AideedHossain.Data;
+using EventRegistrationAPI_AideedHossain.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -13,6 +14,8 @@ builder.Services.AddSwaggerGen();
 
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+builder.Services.AddScoped<IEventService, EventService>();
 
 var app = builder.Build();
 

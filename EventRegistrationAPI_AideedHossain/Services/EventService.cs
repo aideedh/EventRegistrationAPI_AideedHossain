@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using EventRegistrationAPI_AideedHossain.Data;
 using EventRegistrationAPI_AideedHossain.DTOs;
+using EventRegistrationAPI_AideedHossain.Models;
 
 namespace EventRegistrationAPI_AideedHossain.Services
 {
@@ -48,6 +49,34 @@ namespace EventRegistrationAPI_AideedHossain.Services
                     SpotsLeft = campusEvent.Capacity - campusEvent.Registrations.Count()
                 })
                 .FirstOrDefaultAsync();
+        }
+
+        // Creates a new campus event.
+        public async Task<EventDto> CreateAsync(CreateEventDto dto)
+        {
+            // Map the DTO to an entity.
+            var campusEvent = new Event
+            {
+                Title = dto.Title,
+                Location = dto.Location,
+                EventDate = dto.EventDate,
+                Capacity = dto.Capacity
+            };
+
+            _context.Events.Add(campusEvent);
+            await _context.SaveChangesAsync();
+
+            // Map the saved entity to an output DTO.
+            return new EventDto
+            {
+                EventId = campusEvent.EventId,
+                Title = campusEvent.Title,
+                Location = campusEvent.Location,
+                EventDate = campusEvent.EventDate,
+                Capacity = campusEvent.Capacity,
+                RegisteredCount = 0,
+                SpotsLeft = campusEvent.Capacity
+            };
         }
     }
 }

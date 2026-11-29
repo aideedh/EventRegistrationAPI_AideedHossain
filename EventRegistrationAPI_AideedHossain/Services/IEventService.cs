@@ -7,5 +7,7 @@ namespace EventRegistrationAPI_AideedHossain.Services
         Task<List<EventDto>> GetAllAsync();
 
         Task<EventDto?> GetByIdAsync(int id);
+
+        Task<EventDto> CreateAsync(CreateEventDto dto);
     }
 }

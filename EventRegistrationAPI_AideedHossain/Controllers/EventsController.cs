@@ -36,5 +36,14 @@ namespace EventRegistrationAPI_AideedHossain.Controllers
 
             return Ok(campusEvent); // 200 OK
         }
+
+        [HttpPost] // POST: api/Events
+        public async Task<ActionResult<EventDto>> CreateEvent(CreateEventDto dto)
+        {
+            var createdEvent = await _eventService.CreateAsync(dto);
+
+            return CreatedAtAction(nameof(GetEventById),
+                new { id = createdEvent.EventId }, createdEvent); // 201 Created
+        }
     }
 }
